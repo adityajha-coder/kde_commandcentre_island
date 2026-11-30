@@ -249,6 +249,7 @@ Item {
                 transform: Translate { y: (1 - root.rev(0)) * 14 }
 
                 Column {
+                    id: clockCol
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 1
@@ -266,7 +267,18 @@ Item {
                     }
                 }
 
+                MouseArea {
+                    anchors.left: clockCol.right
+                    anchors.right: batPill.visible ? batPill.left : parent.right
+                    anchors.top: parent.top
+                    anchors.topMargin: -root.pad
+                    anchors.bottom: parent.bottom
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.open = false
+                }
+
                 Rectangle {
+                    id: batPill
                     visible: root.batteryPresent
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter

@@ -5,14 +5,14 @@ set -e
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
-DEST="$CFG/quickshell/kde_commandcentre_island"
+DEST="$CFG/quickshell/kde-island"
 
-mkdir -p "$DEST" "$CFG/kde_commandcentre_island"
+mkdir -p "$DEST" "$CFG/kde-island"
 cp -r "$SRC"/shell.qml "$SRC"/ConfigStore.qml "$SRC"/Island.qml \
       "$SRC"/components "$SRC"/services "$SRC"/scripts "$SRC"/assets "$DEST"/
 
-if [ ! -f "$CFG/kde_commandcentre_island/config.json" ]; then
-    cp "$SRC/config.default.json" "$CFG/kde_commandcentre_island/config.json"
+if [ ! -f "$CFG/kde-island/config.json" ]; then
+    cp "$SRC/config.default.json" "$CFG/kde-island/config.json"
     echo "Created $CFG/kde-island/config.json"
 fi
 
