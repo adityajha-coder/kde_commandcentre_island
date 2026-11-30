@@ -16,6 +16,7 @@ ShellRoot {
         onTemperatureCommitted: k => config.setReadingTemperature(k)
     }
     MediaService { id: mediaSvc }
+    SystemToolsService { id: toolsSvc }
 
     Variants {
         model: Quickshell.screens
@@ -49,6 +50,7 @@ ShellRoot {
                 bluetooth: bluetoothSvc
                 reading: readingSvc
                 media: mediaSvc
+                tools: toolsSvc
             }
         }
     }

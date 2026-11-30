@@ -18,6 +18,7 @@ Item {
     required property var bluetooth
     required property var reading
     required property var media
+    required property var tools
 
     property bool open: false
     property string subView: ""
@@ -88,11 +89,13 @@ Item {
     }
 
     onSubViewChanged: {
+        tools.active = open && subView === "quick"
         if (open && subView === "") forceActiveFocus()
     }
 
     onOpenChanged: {
         wifi.active = open
+        tools.active = open && subView === "quick"
         if (open) {
             forceActiveFocus()
             refreshAll()
@@ -100,6 +103,7 @@ Item {
             subView = ""
             wifiPanel.reset()
             btPanel.reset()
+            quickPanel.reset()
         }
     }
     Component.onCompleted: {
@@ -169,13 +173,18 @@ Item {
             }
         }
 
-        // Click to open (while closed); swallows clicks while open so they don't close it.
+        // Click to open (while closed); right-click opens quick actions; swallows clicks while open.
         MouseArea {
             id: hoverArea
             anchors.fill: parent
             hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: root.open ? Qt.ArrowCursor : Qt.PointingHandCursor
-            onClicked: if (!root.open) root.open = true
+            onClicked: mouse => {
+                if (root.open) return
+                root.subView = (mouse.button === Qt.RightButton) ? "quick" : ""
+                root.open = true
+            }
         }
 
         // Pill state: music live-activity
@@ -227,6 +236,7 @@ Item {
                 if (root.subView === "wifi") return wifiPanel.implicitHeight
                 if (root.subView === "bluetooth") return btPanel.implicitHeight
                 if (root.subView === "reading") return readingPanel.implicitHeight
+                if (root.subView === "quick") return quickPanel.implicitHeight
                 return mainCol.implicitHeight
             }
             visible: root.p > 0.02
@@ -451,6 +461,18 @@ Item {
                 enabled: root.subView === "reading"
                 Behavior on opacity { NumberAnimation { duration: 160 } }
                 onBack: root.subView = ""
+            }
+
+            QuickActionsPanel {
+                id: quickPanel
+                width: content.width
+                tools: root.tools
+                accent: root.accent
+                opacity: root.subView === "quick" ? 1 : 0
+                visible: opacity > 0.01
+                enabled: root.subView === "quick"
+                Behavior on opacity { NumberAnimation { duration: 160 } }
+                onCloseRequested: root.open = false
             }
         }
     }

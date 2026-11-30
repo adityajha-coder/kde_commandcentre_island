@@ -6,14 +6,37 @@
 
 A dynamic-island style command center for KDE Plasma on Wayland.
 
-<p align="center">
-  <img src="assets/ss1.jpeg" width="85%" alt="KDE Island Closed State" />
-</p>
-<p align="center">
-  <img src="assets/ss2.jpeg" width="85%" alt="KDE Island Open State" />
-</p>
-
 </div>
+
+<table>
+  <tr>
+    <td width="48%" align="center" valign="middle">
+      <img src="assets/ss1.jpeg" width="320" alt="KDE Island Closed Pill State" />
+    </td>
+    <td width="52%" valign="middle">
+      <h3>1. Collapsed Pill (Live Activity)</h3>
+      <p>Docks unobtrusively at the top-center of your screen. Expands slightly on hover and automatically widens during media playback to display album art alongside an animated audio equalizer.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="52%" valign="middle">
+      <h3>2. Command Center (Left-Click)</h3>
+      <p>Morphs open with spring animations to show clock &amp; battery, quick toggles (Wi-Fi, Bluetooth, Reading Mode, Settings — click any icon disc to open its dedicated sub-panel), brightness/volume sliders, and MPRIS media controls.</p>
+    </td>
+    <td width="48%" align="center" valign="middle">
+      <img src="assets/ss2.jpeg" width="320" alt="KDE Island Command Center (Left-Click)" />
+    </td>
+  </tr>
+  <tr>
+    <td width="48%" align="center" valign="middle">
+      <img src="assets/ss3.png" width="320" alt="KDE Island Quick Actions (Right-Click)" />
+    </td>
+    <td width="52%" valign="middle">
+      <h3>3. Quick Actions (Right-Click)</h3>
+      <p>Right-clicking the closed pill opens power controls (Sleep, Restart, Power Off), Keep Awake &amp; Do Not Disturb toggles, a clickable top header area to close, and a live CPU usage &amp; temperature bar.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -34,7 +57,14 @@ The widget uses the Wayland layer-shell protocol with dynamic input region maski
 
 - **Morphing Control Panel**:
   - Expands with smooth spring easing animations.
-  - Dismisses instantly when pressing Escape or clicking anywhere outside the panel.
+  - Left-click the pill for the main command center; right-click the pill for Quick Actions.
+  - Dismisses instantly when clicking the top header area, pressing Escape, or clicking anywhere outside the panel.
+
+- **Right-Click Quick Actions**:
+  - **Power Controls**: Sleep, Restart, and Power Off (with a 3-second confirmation guard on Restart and Power Off).
+  - **Keep Awake**: Prevents screen idle and sleep via `systemd-inhibit`.
+  - **Do Not Disturb (DND)**: Toggles KDE Plasma notification inhibition.
+  - **CPU Performance & Temperature**: Live CPU usage bar and CPU temperature (`°C`) readout at the bottom.
 
 - **System Quick Toggles**:
   - **Wi-Fi**: Click the tile to toggle wireless radio on and off; displays the active SSID and live `↓`/`↑` throughput speeds. Click the Wi-Fi icon disc to open the network switcher (scan networks, view signal strength, connect, and enter passwords inline).
@@ -104,10 +134,11 @@ quickshell -c kde-island & disown
 | Action | Result |
 |---|---|
 | Hover the pill | Pill expands slightly |
-| Click the pill | Opens the command center panel |
+| Left-click the pill | Opens the command center panel |
+| Right-click the pill | Opens the Quick Actions panel (Power, Keep Awake, DND, CPU/Temp) |
 | Click Wi-Fi / Bluetooth / Reading icon disc | Opens the Wi-Fi, Bluetooth, or Reading sub-panel |
 | Press Escape in a sub-panel | Returns to the main panel (or closes password prompt) |
-| Press Escape or click outside | Closes the panel |
+| Click header middle/top area, press Escape, or click outside | Closes the panel |
 | Drag or scroll over volume slider | Changes output volume |
 | Click volume icon | Toggles mute |
 | Drag or scroll over brightness slider | Changes screen brightness |

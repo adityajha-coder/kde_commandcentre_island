@@ -13,7 +13,7 @@ All notable changes to this project will be documented in this file.
 - **Customization**: JSON configuration (`~/.config/kde-island/config.json`) with instant hot-reloading.
 - **Tooling**: Automated installer (`install.sh`), desktop autostart, and CMake support.
 
-## [0.2.0] - 2026-11-25
+## [0.1.5] - 2026-11-25
 
 ### Added
 
@@ -27,3 +27,11 @@ All notable changes to this project will be documented in this file.
 
 - **Reading Mode**: Added `--notify` to `kwriteconfig6` and `qdbus-qt6` fallback in `scripts/reading-mode.sh` so KWin Night Light applies changes reliably.
 - **Layout & Text Overlap**: Adjusted `MediaCard` height/spacing and Reading tile subtitle/badge layout to prevent overlapping text, and fixed a `Column` width binding loop in `Tile.qml`.
+
+## [0.2.0] - 2026-11-29
+
+### Added
+
+- **Right-Click Quick Actions Panel**: Right-clicking the closed pill opens `QuickActionsPanel` (`SystemToolsService.qml`) with **Sleep**, **Restart**, and **Power Off** (with 3-second tap-again confirmation for Restart and Power Off), **Keep Awake** (`systemd-inhibit`), **Do Not Disturb** (`org.freedesktop.Notifications` `Inhibited`), and a live **CPU % + temperature (`°C`)** bar at the bottom.
+- **Header Close Regions**: Added a clickable close area in the middle of the main header (between clock and battery) and a clickable `"Quick Actions"` header bar in `QuickActionsPanel.qml`.
+- **UI Icons**: Added `moon`, `power`, `coffee`, and `bell-off` SVG icon pairs (light and dark variants).
